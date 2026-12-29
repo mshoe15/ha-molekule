@@ -4,7 +4,7 @@ Unofficial cloud integration. It uses the private API of the Molekule app, which
 
 | Device | What you get |
 | --- | --- |
-| PECOAir+ | Fan (off, speeds 1-5, 6 = Deep Clean, `auto` and `silent` presets), PM2.5, PM10, VOC, CO2, humidity, air quality, air score, viral index, air changes, filter life, cloud connection |
+| PECOAir+ | Fan (off, speeds 1-5, 6 = Deep Clean, `auto` and `silent` presets), PM1, PM2.5, PM10, VOC, CO2, humidity, air quality, air score, viral index, air changes, filter life, cloud connection |
 | Glow | Cloud connection only: the API returned no status or sensor data for it |
 
 ## Install
@@ -16,8 +16,9 @@ Unofficial cloud integration. It uses the private API of the Molekule app, which
 ## Not verified on a real device yet
 
 - Commands: the endpoints come from integrations for older Molekule models.
-- Sensor type names and the VOC unit (ppb), for the same reason.
-- Temperature: the API name is unknown. A sensor type without an entity is logged once as a warning.
+- The VOC unit (ppb), for the same reason.
+
+The live sensor feed has no temperature. A sensor type without an entity is logged once as a warning.
 
 ## Credits
 

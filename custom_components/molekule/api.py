@@ -20,7 +20,9 @@ BAD_LOGIN = {
     "UserNotConfirmedException",
     "PasswordResetRequiredException",
 }
-KNOWN_SENSORS = {"PM2_5", "PM10", "TVOC", "CO2", "RH"}
+KNOWN_SENSORS = {"PM1", "PM2_5", "PM10", "TVOC", "CO2", "RH"}
+# Summaries for the app's charts; the score itself is in the device list.
+IGNORED_SENSORS = {"AIR_SCORE", "TOP_POLLUTANTS"}
 
 
 class MolekuleError(Exception):
@@ -133,6 +135,8 @@ class MolekuleClient:
         readings: dict[str, float] = {}
         for series in (body or {}).get("sensorData") or []:
             kind = str(series.get("type"))
+            if kind in IGNORED_SENSORS or kind.startswith("AGG_"):
+                continue
             for point in reversed(series.get("sensorDataValue") or []):
                 value = to_float(point.get("v"))
                 if value is not None and value != -1:  # -1 means no reading

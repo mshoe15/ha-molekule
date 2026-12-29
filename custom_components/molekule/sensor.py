@@ -38,6 +38,7 @@ def viral_index(device: dict) -> float | None:
 
 
 SENSORS = (
+    reading("pm1", "PM1", DC.PM1, "μg/m³"),
     reading("pm25", "PM2_5", DC.PM25, "μg/m³"),
     reading("pm10", "PM10", DC.PM10, "μg/m³"),
     reading("voc", "TVOC", DC.VOLATILE_ORGANIC_COMPOUNDS_PARTS, "ppb"),

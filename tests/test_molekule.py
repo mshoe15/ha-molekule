@@ -51,6 +51,9 @@ def payload(online="true", **extra):
 SENSORDATA = {"sensorData": [
     {"type": "PM2_5", "sensorDataValue": [{"v": 9}, {"v": 12}, {"v": -1}]},
     {"type": "CO2", "sensorDataValue": [{"v": 550}]},
+    {"type": "PM1", "sensorDataValue": [{"v": 33}]},
+    {"type": "AIR_SCORE", "sensorDataValue": [{"v": 30}]},
+    {"type": "AGG_RH", "sensorDataValue": [{"v": 0.08}]},
     {"type": "MYSTERY", "sensorDataValue": [{"v": 26.9}]},
 ]}
 
@@ -81,7 +84,9 @@ async def test_online(hass, aioclient_mock, caplog):
     assert float(value(hass, "sensor.peco_air_air_score")) == 42
     assert value(hass, "sensor.peco_air_viral_index") == "unknown"  # stale
     assert float(value(hass, "sensor.peco_air_filter_life")) == 100
+    assert float(value(hass, "sensor.peco_air_pm1")) == 33
     assert "without an entity yet: MYSTERY = 26.9" in caplog.text
+    assert caplog.text.count("without an entity yet") == 1  # no chart summaries
     glow = [e for e in hass.states.async_entity_ids() if "glow" in e]
     assert glow == ["binary_sensor.glow_connectivity"]
     assert await hass.config_entries.async_unload(entry.entry_id)
