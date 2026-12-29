@@ -148,3 +148,15 @@ async def test_rejected_password_asks_again(hass, aioclient_mock):
     await start(hass, aioclient_mock, payload())
     flows = hass.config_entries.flow.async_progress()
     assert [f["context"]["source"] for f in flows] == ["reauth"]
+
+
+@pytest.mark.parametrize(("mode", "speed", "percentage"), [
+    ("smart", "0", None),  # real PECOAir+ in silent auto with its fan running
+    ("manual", "3", 50),
+    ("off", "0", 0),
+])
+async def test_reported_speed(hass, aioclient_mock, mode, speed, percentage):
+    await start(hass, aioclient_mock, payload(mode=mode, fanspeed=speed, silent="1"))
+    attributes = hass.states.get("fan.peco_air").attributes
+    assert attributes["percentage"] == percentage
+    assert attributes["preset_mode"] == ("silent" if mode == "smart" else None)

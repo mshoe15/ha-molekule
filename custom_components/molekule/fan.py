@@ -47,11 +47,11 @@ class MolekuleFan(MolekuleEntity, FanEntity):
     @property
     def percentage(self) -> int | None:
         """Return the speed."""
-        speed = to_float(self.device.get("fanspeed"))
-        if speed is None:
-            return None
-        if not self.is_on or speed < 1:
+        if self.is_on is False:
             return 0
+        speed = to_float(self.device.get("fanspeed"))
+        if speed is None or speed < 1:
+            return None  # the cloud sends 0 in auto modes while the fan runs
         return ranged_value_to_percentage(SPEEDS, min(speed, SPEEDS[1]))
 
     @property

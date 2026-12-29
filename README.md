@@ -18,7 +18,7 @@ Unofficial cloud integration. It uses the private API of the Molekule app, which
 - Commands: the endpoints come from integrations for older Molekule models.
 - The VOC unit (ppb), for the same reason.
 
-The live sensor feed has no temperature. A sensor type without an entity is logged once as a warning.
+The cloud does not report the fan speed in the auto modes, so it shows as unknown there. The live sensor feed has no temperature. A sensor type without an entity is logged once as a warning.
 
 ## Credits
 
