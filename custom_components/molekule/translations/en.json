@@ -1,0 +1,35 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Sign in to Molekule",
+        "description": "Use your Molekule app login. Type the password carefully: repeated bad tries can force a password reset.",
+        "data": { "username": "Email", "password": "Password" }
+      },
+      "reauth_confirm": {
+        "title": "Sign in to Molekule again",
+        "data": { "password": "Password" }
+      }
+    },
+    "error": {
+      "invalid_auth": "Molekule rejected the email or password.",
+      "cannot_connect": "Could not reach Molekule. Try again later."
+    },
+    "abort": {
+      "already_configured": "This account is already set up.",
+      "reauth_successful": "Signed in again."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "air_quality": {
+        "name": "Air quality",
+        "state": { "good": "Good", "moderate": "Moderate", "bad": "Bad", "very_bad": "Very bad" }
+      },
+      "air_score": { "name": "Air score" },
+      "viral_index": { "name": "Viral index" },
+      "air_changes": { "name": "Air changes (last full day)" },
+      "filter_life": { "name": "Filter life" }
+    }
+  }
+}

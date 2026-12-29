@@ -1,0 +1,20 @@
+{
+  "domain": "molekule",
+  "name": "Molekule",
+  "codeowners": [
+    "@mshoe15"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/mshoe15/ha-molekule",
+  "integration_type": "hub",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/mshoe15/ha-molekule/issues",
+  "loggers": [
+    "custom_components.molekule",
+    "pycognito"
+  ],
+  "requirements": [
+    "pycognito>=2024.5.1"
+  ],
+  "version": "0.1.0"
+}

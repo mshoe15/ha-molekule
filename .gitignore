@@ -1,0 +1,4 @@
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+molekule_probe.json
